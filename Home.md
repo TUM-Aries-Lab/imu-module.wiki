@@ -1,5 +1,13 @@
 Welcome to the imu-module wiki! This wiki documents the imu sensor module for a walk-assisting exosuit.
 
+Note for switching between github users (repo specific) on Jetson:
+> Run the script that changes the user for the repo:
+> ```bash
+> ~/lower_exosuit/bin/git-profile
+> ```
+> then type in the first name of the user (all lowercase) and press Enter.
+> If it shows your username and email, you're all set!
+
 TODO checklist:
 - [ ] remote ssh
 - [ ] wiring diagram
