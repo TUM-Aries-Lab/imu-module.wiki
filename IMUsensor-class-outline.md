@@ -17,7 +17,7 @@ class IMUType(Enum):
   ...
 ```
 ```python
-# create the specified IMU object
+# create and return the specified IMU object
 class IMUFactory:
   def create(IMUTYPE, i2c)
 ```
