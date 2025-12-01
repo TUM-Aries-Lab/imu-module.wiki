@@ -13,7 +13,7 @@ class IMUBNO055(IMUSensor):
 ```
 ```python
 class IMUType(Enum):
-  BNO044 = 1
+  BNO055 = 1
   ...
 ```
 ```python
