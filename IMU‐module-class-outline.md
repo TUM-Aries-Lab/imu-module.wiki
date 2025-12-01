@@ -53,7 +53,7 @@ In main program:
 
 
 ## Suggestions
-```
+```python
 """Abstract IMU base class."""
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ class IMUBase(ABC):
 
 ```
 
-```
+```python
 """BNO055 IMU implementation."""
 
 from __future__ import annotations
@@ -110,7 +110,7 @@ class BNO055IMU(IMUBase):
 
 ```
 
-```
+```python
 """Mock IMU for testing."""
 
 from __future__ import annotations
@@ -146,7 +146,7 @@ class FakeIMU(IMUBase):
 
 ```
 
-```
+```python
 from imu_python.imu_fake import FakeIMU
 
 
