@@ -5,31 +5,38 @@ class IMUSensor(ABC):
   def read(self) -> IMUData:
   def close(self):
   def config(self, IMUConfig) -> bool:
-
+```
+```python
 #implementations of specific models
 class IMUBNO055(IMUSensor):
 #implements all methods from IMUSensor
-
+```
+```python
 class IMUType(Enum):
   BNO044 = 1
   ...
-
+```
+```python
 # create the specified IMU object
 class IMUFactory:
   def create(IMUTYPE, i2c)
-
+```
+```python
 # manage IMU data (make it thread-safe?)
 class sensorManager:
   def start():
   def stop():
   def get_data():
-
+```
+```python
 # Container for all IMU sensor readings
 @dataclass
 class IMUData
-
+```
+```python
 # more dataclasses for different data formats
-
+```
+```python
 # config data containing address, frequency, etc.
 @dataclass
 class IMUConfig
@@ -41,5 +48,5 @@ In main program:
 2. create imu ```imu = IMUFactory.create(IMUType.BNO055, i2c)```
 3. create sensor_manager ```sensor_manager = SensorManager(imu)```
 4. start manager ```sensor_manager.start()```
-
+5. data stream loop example ```data = sensor_manager.get_data()```
 
