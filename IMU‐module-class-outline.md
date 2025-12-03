@@ -1,3 +1,4 @@
+![UMLClassDiagram](https://apollon.ase.in.tum.de/api/diagrams/pZVH5kd4SFE7ERaNXdIE?type=svg)
 ```python
 #abstract imu class
 class IMUSensor(ABC):
