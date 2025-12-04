@@ -51,4 +51,15 @@ In main program:
 4. start manager ```sensor_manager.start()```
 5. data stream loop example ```data = sensor_manager.get_data()```
 
+```python
 
+def scan():
+    while not i2c.try_lock():
+        pass
+    devices = i2c.scan()
+    i2c.unlock()
+    return devices
+
+devices = scan()
+print("I2C devices:", [hex(d) for d in devices])
+```
