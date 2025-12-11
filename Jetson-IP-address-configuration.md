@@ -1,3 +1,5 @@
+# I've reverted the configuration back to dynamic (DHCP) for now, because the static IP is not always available for the Jetson.
+
 ## Setting up a static address on Jetson
 reference: https://f1tenth.readthedocs.io/en/foxy_test/getting_started/software_setup/optional_software_nx.html
 1. Set a static IP address with command 
