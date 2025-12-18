@@ -15,6 +15,7 @@ TODO checklist:
 ## Hardware Specifications
 * BNO055 https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/python-circuitpython
 * LSM6DSOX+LIS3MDL https://learn.adafruit.com/st-9-dof-combo/python-circuitpython
+* BNO08x https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/python-circuitpython
 
 ## Calibration
 ## Installation & Wiring
