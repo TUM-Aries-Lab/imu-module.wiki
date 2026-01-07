@@ -13,11 +13,11 @@ TODO checklist:
 - [ ] wiring diagram
 
 ## Hardware Specifications
-* BNO055 https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/python-circuitpython
-* LSM6DSOX+LIS3MDL https://learn.adafruit.com/st-9-dof-combo/python-circuitpython
-* BNO08x https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/python-circuitpython
-* Shared port hub https://www.adafruit.com/product/5625?srsltid=AfmBOorK1RN1XpGRlesrzao01mcaIpspNtnXmak6N5uhRG8UeOcQmThY
-* QT to QT cable https://www.adafruit.com/product/4210
+* BNO055 [product](https://www.adafruit.com/product/4646) [document](https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/python-circuitpython)
+* LSM6DSOX+LIS3MDL [product](https://www.adafruit.com/product/4517) [document](https://learn.adafruit.com/st-9-dof-combo/python-circuitpython)
+
+* Shared port hub [product](https://www.adafruit.com/product/5625?srsltid=AfmBOorK1RN1XpGRlesrzao01mcaIpspNtnXmak6N5uhRG8UeOcQmThY)
+* QT to QT cable [product](https://www.adafruit.com/product/4210)
 
 ## Calibration
 ## Installation & Wiring
