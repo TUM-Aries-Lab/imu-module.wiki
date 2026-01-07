@@ -8,9 +8,6 @@ Note for switching between github users (repo specific) on Jetson:
 > then type in the first name of the user (all lowercase) and press Enter.
 > If it shows your username and email, you're all set!
 
-TODO checklist:
-- [ ] remote ssh
-- [ ] wiring diagram
 
 ## Hardware Specifications
 * BNO055 [product](https://www.adafruit.com/product/4646) [document](https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/python-circuitpython)
