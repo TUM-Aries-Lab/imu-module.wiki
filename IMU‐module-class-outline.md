@@ -1,65 +1,247 @@
-![UMLClassDiagram](https://apollon.ase.in.tum.de/api/diagrams/pZVH5kd4SFE7ERaNXdIE?type=svg)
+
+## Data Structures
+A three-dimensional vector used to represent IMU reading such as acceleration and gyroscope.
 ```python
-#abstract imu class
-class IMUSensor(ABC):
-  def setup(self):
-  def read(self) -> IMUData:
-  def close(self):
-  def config(self, IMUConfig) -> bool:
+@dataclass
+class VectorXYZ:
+    """Represent a 3D vector."""
+
+    x: float
+    y: float
+    z: float
+
+    @classmethod
+    def from_tuple(cls, values: tuple[float, float, float]) -> VectorXYZ:
+        """Create a VectorXYZ from a 3-tuple."""
+    def as_array(self) -> NDArray:
+        """Return the vector as a NumPy array with shape (3,)."""
+    def rotate(self, rotation_matrix: NDArray):
+        """Rotate the vector using a 3x3 rotation matrix.
+
+        :param rotation_matrix: A 3x3 rotation matrix.
+        """
 ```
+A Quaternion (w,x,y,z) to describe pose data
 ```python
-#implementations of specific models
-class IMUBNO055(IMUSensor):
-#implements all methods from IMUSensor
+class Quaternion:
+    """Represent a Quaternion (w, x, y, z)."""
+
+    w: float
+    x: float
+    y: float
+    z: float
+
+   def to_euler(self, seq: str) -> VectorXYZ:
+        """Convert the Quaternion to an Euler angle (x, y, z)."""
 ```
+IMU Data structure handled by the wrapper
 ```python
-class IMUType(Enum):
-  BNO055 = 1
-  ...
+@dataclass(frozen=True)
+class IMURawData:
+    """Represent raw sensor data."""
+
+    accel: VectorXYZ
+    gyro: VectorXYZ
+    mag: VectorXYZ | None = None
 ```
+IMU Data structure handled by the manager
 ```python
-# create and return the specified IMU object
-class IMUFactory:
-  def create(IMUTYPE, i2c)
+@dataclass(frozen=True)
+class IMUData:
+    """Represent parsed IMU sensor data."""
+
+    timestamp: float
+    quat: Quaternion
+    raw_data: IMURawData
 ```
+
+***
+
+## Class Outline
+### Wrapper class for an IMU object
 ```python
-# manage IMU data (make it thread-safe?)
+class IMUWrapper:
+  def __init__(self, config: IMUConfig, i2c_bus: ExtendedI2C | None):
+        """Initialize the wrapper.
+
+        :param config: IMU configuration object.
+        :param i2c_bus: i2c bus this device is connected to.
+        """
+  # Initialize the IMU
+  def reload(self):
+  # Read the IMU attributes.
+  def read_sensor(self, attr: str) -> VectorXYZ:
+  # Return acceleration and gyro information as an IMURawData
+  def get_raw_data(self) -> IMURawData:
+```
+### Configuration data passed to the wrapper
+```python
+# Configuration data for sensor models
+@dataclass
+class IMUConfig:
+    """Configuration data for sensor models.
+
+    Attributes:
+        name: Name of the IMU.
+        addresses: List of possible I2C addresses.
+        library: Module import path for the driver.
+        module_class: Name of the class inside the module.
+        i2c_param: Name of the I2C parameter in the class constructor.
+        constants_module: Location of the constants/enums (if any) for the PreconfigStep.
+        filter_gain: Gain value for the IMU filter.
+        pre_config: List of pre-configuration steps to initialize/calibrate the IMU.
+    """
+@dataclass
+class PreConfigStep:
+    """Class representing a single IMU pre-configuration step.
+
+    Attributes:
+        name: Name of the method or property to configure.
+        args: Positional arguments to pass if it's a callable method.
+        kwargs: Keyword arguments to pass if it's a callable method.
+        step_type: PreConfigStepType.CALL for a method or .SET for a property assignment.
+
+    """
+```
+### Manager for an IMU wrapper
+```python
+# IMU data manager
 class sensorManager:
+    def __init__(
+        self, imu_wrapper: IMUWrapper, i2c_id: I2CBusID | None, log_data: bool = False
+    ) -> None:
+        """Initialize the sensor manager.
+
+        :param imu_wrapper: IMUWrapper instance to manage
+        :param i2c_id: I2C bus identifier
+        :param log_data: Flag to record the IMU data
+        """
   def start():
   def stop():
   def get_data():
+      """Return sensor data as a IMUData object."""
 ```
+### Factory class that creates managers for detected IMUs
 ```python
-# Container for all IMU sensor readings
-@dataclass
-class IMUData
-```
-```python
-# more dataclasses for different data formats
-```
-```python
-# config data containing address, frequency, etc.
-@dataclass
-class IMUConfig
+class IMUFactory:
+    @staticmethod
+    def detect_and_create(
+        i2c_id: I2CBusID | None = None, log_data: bool = False
+    ) -> list[IMUManager]:
+        """Automatically detect addresses and create sensor managers.
 
+        :param i2c_id: I2C bus identifier. If None, attempt to use board.I2C().
+        :return: list of SensorManager instances.
+        :param log_data: Flag to record the IMU data
+        """
 ```
 
+***
+
+## Steps to use the module
 In main program:
-1. create/mock i2c
-2. create imu ```imu = IMUFactory.create(IMUType.BNO055, i2c)```
-3. create sensor_manager ```sensor_manager = SensorManager(imu)```
-4. start manager ```sensor_manager.start()```
-5. data stream loop example ```data = sensor_manager.get_data()```
+1. Define i2c bus ID.
+2. create imu managers ```managers = IMUFactory.detect_and_create(i2c_id, log_data)``` with ```i2c_id``` being Bus ID and ```log_data``` being the flag to log recorded data.
+3. start each manager ```sensor_manager.start()```
+4. data stream loop example ```data = sensor_manager.get_data()```
 
 ```python
+def main(
+    log_level: str, stderr_level: str, freq: float, record_imu: bool
+) -> None:
+    """Run the main pipeline.
 
-def scan():
-    while not i2c.try_lock():
-        pass
-    devices = i2c.scan()
-    i2c.unlock()
-    return devices
+    :param log_level: The log level to use.
+    :param stderr_level: The std err level to use.
+    :param freq: The frequency to use.
+    :param record_imu: Flag to record the IMU data
+    :return: None
+    """
+    setup_logger(log_level=log_level, stderr_level=stderr_level)
 
-devices = scan()
-print("I2C devices:", [hex(d) for d in devices])
+    sensor_managers = IMUFactory.detect_and_create(
+        i2c_id=I2CBusID.left, log_data=record_imu
+    )
+    for manager in sensor_managers:
+        manager.start()
+    try:
+        while True:
+            for manager in sensor_managers:
+                data = manager.get_data()
+                logger.info(f"Data for {manager}: {data.quat.to_euler(seq='xyz')}")
+            time.sleep(1 / freq)
+    except KeyboardInterrupt:
+        for manager in sensor_managers:
+            manager.stop()
+```
+
+***
+
+## Steps to add a new IMU model to the module
+### In ```Devices.py```, add a new ```IMUConfig``` with the following fields defined:
+> ```name```: name of the model
+
+> ```addresses```: list of possible I2C addresses
+
+> ```library```: Module import path for the driver.
+
+> ```module_class```: Name of the class inside the module.
+
+> ```i2c_param```: Name of the I2C parameter in the class constructor.
+
+> Optional fields:
+
+> ```constants_module```: Location of the constants/enums (if any) for the PreconfigStep. Can be left out if location is same as library.
+
+> ```filter_gain```: Gain value for the IMU filter. Default value is 0.05
+
+> ```pre_config```: List of pre-configuration steps to initialize/calibrate the IMU. A step can be a functional call from the IMU library, an IMU's attribute assignment, or a function call from the Python library. An example of pre-config steps for the BNO055:
+```python
+        pre_config=[
+            # Switch to CONFIG mode
+            PreConfigStep(
+                name="mode",
+                args=("CONFIG_MODE",),
+                step_type=PreConfigStepType.SET,
+            ),
+            # Wait for sensor to switch modes
+            PreConfigStep(
+                name="time.sleep",
+                args=(0.025,),
+                step_type=PreConfigStepType.CALL,
+            ),
+            # Set sensor ranges and bandwidths
+            PreConfigStep(
+                name="accel_range",
+                args=("ACCEL_4G",),
+                step_type=PreConfigStepType.SET,
+            ),
+            PreConfigStep(
+                name="gyro_range",
+                args=("GYRO_250_DPS",),
+                step_type=PreConfigStepType.SET,
+            ),
+            PreConfigStep(
+                name="accel_bandwidth",
+                args=("ACCEL_125HZ",),
+                step_type=PreConfigStepType.SET,
+            ),
+            PreConfigStep(
+                name="gyro_bandwidth",
+                args=("GYRO_116HZ",),
+                step_type=PreConfigStepType.SET,
+            ),
+            # Wait for settings to take effect
+            PreConfigStep(
+                name="time.sleep",
+                args=(0.025,),
+                step_type=PreConfigStepType.CALL,
+            ),
+            # Switch back to NDOF mode
+            PreConfigStep(
+                name="mode",
+                args=("NDOF_MODE",),
+                step_type=PreConfigStepType.SET,
+            ),
+        ],
 ```
