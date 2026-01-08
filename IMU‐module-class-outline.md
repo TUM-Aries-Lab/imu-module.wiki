@@ -178,7 +178,7 @@ def main(
 ***
 
 ## Steps to add a new IMU model to the module
-### In ```Devices.py```, add a new ```IMUConfig``` with the following fields defined:
+In ```Devices.py```, add a new ```IMUConfig``` with the following fields defined:
 > ```name```: name of the model
 
 > ```addresses```: list of possible I2C addresses
