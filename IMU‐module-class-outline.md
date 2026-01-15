@@ -37,8 +37,8 @@ class Quaternion:
 IMU Data structure handled by the wrapper
 ```python
 @dataclass(frozen=True)
-class IMURawData:
-    """Represent raw sensor data."""
+class IMUDeviceData:
+    """Represent sensor device data."""
 
     accel: VectorXYZ
     gyro: VectorXYZ
@@ -52,7 +52,7 @@ class IMUData:
 
     timestamp: float
     quat: Quaternion
-    raw_data: IMURawData
+    device: IMUDeviceData
 ```
 
 ***
@@ -71,8 +71,8 @@ class IMUWrapper:
   def reload(self):
   # Read the IMU attributes.
   def read_sensor(self, attr: str) -> VectorXYZ:
-  # Return acceleration and gyro information as an IMURawData
-  def get_raw_data(self) -> IMURawData:
+  # Return acceleration and gyro information as an IMUDeviceData
+  def get_imu_data(self) -> IMUDeviceData:
 ```
 ### Configuration data passed to the wrapper
 ```python
@@ -119,7 +119,12 @@ class sensorManager:
   def start():
   def stop():
   def get_data():
-      """Return sensor data as a IMUData object."""
+        """Return sensor data as a IMUData object."""
+  def set_rotation_matrix(rotation_matrix: NDArray):
+        """Set the rotation matrix for remapping IMU axes.
+
+        :param rotation_matrix: A 3x3 rotation matrix to apply to the IMU data.
+        """
 ```
 ### Factory class that creates managers for detected IMUs
 ```python
@@ -193,7 +198,7 @@ In ```Devices.py```, add a new ```IMUConfig``` in Enum class ```IMUDevices``` wi
 
 > ```constants_module```: Location of the constants/enums (if any) for the PreconfigStep. Can be left out if location is same as library.
 
-> ```filter_gain```: Gain value for the IMU filter. Default value is 0.05
+> ```filter_config```: Config data for the Madgwick filter which contains a gain value for the IMU filter(Default value is 0.05) and a data frequency.
 
 > ```pre_config```: List of pre-configuration steps to initialize/calibrate the IMU. A step can be a functional call from the IMU library, an IMU's attribute assignment, or a function call from the Python library. An example of pre-config steps for the BNO055:
 ```python
@@ -237,11 +242,12 @@ In ```Devices.py```, add a new ```IMUConfig``` in Enum class ```IMUDevices``` wi
                 args=(0.025,),
                 step_type=PreConfigStepType.CALL,
             ),
-            # Switch back to NDOF mode
+            # Switch to ACCGYRO mode
             PreConfigStep(
                 name="mode",
-                args=("NDOF_MODE",),
+                args=("ACCGYRO_MODE",),
                 step_type=PreConfigStepType.SET,
             ),
         ],
 ```
+**Note: setting ranges on BNO055 does not work. It is either due to problem with Adafruit library or imu hardware. To be investigated.**
