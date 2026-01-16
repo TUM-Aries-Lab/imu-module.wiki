@@ -251,7 +251,8 @@ In ```Devices.py```, add a new ```IMUConfig``` in Enum class ```IMUDevices``` wi
             ),
         ],
 ```
-**Note: setting ranges on BNO055 does not work. It is either due to problem with Adafruit library or imu hardware. To be investigated.**
+> Note: setting ranges on BNO055 does not work. Upon further inspection of the Adafruit driver code, I noticed that the gyro reading is using a fixed scale of 0.001090830782496456, which is equal to pi / 16 / 180. This means that the code assumes a constant LSB/dps of 16 , which is wrong for ranges that are not the default 2000 dps. As a result, the readings we observe is 'scaled up' with a factor of around 4 when the range is set to 500 dps.
+Intuitively, the problem could be mitigated by applying a division by a constant scale. But because this problem is only observed with the BNO055, the fix would be very ugly. I think for now, it's best to leave it at 2000 dps.
 
 ## Recording and plotting of data
 ### Recording
