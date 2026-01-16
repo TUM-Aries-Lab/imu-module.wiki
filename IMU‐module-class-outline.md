@@ -268,5 +268,5 @@ In ```Devices.py```, add a new ```IMUConfig``` in Enum class ```IMUDevices``` wi
 - By default, the recorded data file is saved under ```data/recordings``` with timestamp
 
 ### Plotting
-running src/imu_python/data_handler/data_plotter with the argument ```--filepath``` or ```-f``` followed by the recorded data will render a matplot plot with **acceleration**, **gyroscope**, **magnetic** and **quaternion** plots in relation to time.
+running src/imu_python/data_handler/data_plotter with the argument ```--filepath``` or ```-f``` followed by the recorded data file path will render a matplot plot with **acceleration**, **gyroscope**, **magnetic** and **quaternion** plots in relation to time.
 > note: In Pycharm, the plots would show up when the file is run in terminal; in VSCode, the file would need to be run in an interactive window with Jupyter instead of the terminal.
