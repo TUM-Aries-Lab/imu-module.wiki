@@ -146,9 +146,10 @@ class IMUFactory:
 ## Steps to use the module
 In main program:
 1. Define i2c bus ID.
-2. create imu managers ```managers = IMUFactory.detect_and_create(i2c_id, log_data)``` with ```i2c_id``` being Bus ID and ```log_data``` being the flag to log recorded data.
-3. start each manager ```sensor_manager.start()```
-4. data stream loop example ```data = sensor_manager.get_data()```
+2. create a list of imu managers ```managers = IMUFactory.detect_and_create(i2c_id, log_data)``` with ```i2c_id``` being Bus ID and ```log_data``` being the flag to log recorded data.
+3. Set rotation matrix if needed. ```sensor_manager.set_rotation_matrix(matrix)``` with ```matrix``` being a 3x3 rotation matrix.
+4. start each manager ```sensor_manager.start()```
+5. data stream loop example ```data = sensor_manager.get_data()```
 
 ```python
 def main(
