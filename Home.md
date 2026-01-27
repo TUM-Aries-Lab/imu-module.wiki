@@ -15,6 +15,7 @@ Note for switching between github users (repo specific) on Jetson:
 
 * Shared port hub [product](https://www.adafruit.com/product/5625?srsltid=AfmBOorK1RN1XpGRlesrzao01mcaIpspNtnXmak6N5uhRG8UeOcQmThY)
 * QT to QT cable [product](https://www.adafruit.com/product/4210)
+* QT to male headers [product](https://www.adafruit.com/product/4209) (blue SDA, yellow SCL)
 
 ## Calibration
 ## Installation & Wiring
