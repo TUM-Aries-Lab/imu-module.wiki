@@ -57,5 +57,6 @@ Register the changed config in your project's `pyproject.toml`:
 [project.entry-points."imu_module.device_overrides"]
 BNO055 = "your_project.imu_configs:BNO055_CUSTOM"
 ```
-###Step 3
+
+### Step 3
 If you're using UV, then no additional step is required. Other tools like poetry, pip or conda might require a manual reinstall of the module (not tested).
