@@ -40,3 +40,21 @@ if __name__ == "__main__":
 ```
 
 ***
+
+## Recording and plotting of data
+### Recording
+- Running `IMUFactory.detect_and_create(log_data=True)` will record data with the following columns:
+> ```time``` in seconds
+
+> ```accels``` (x, y, z) in m/s^2
+
+> ```gyros``` (x, y, z) in rad/s
+
+> ```mags``` (x, y, z) normalized (Calibration transforms data close to the unit sphere)
+
+> ```quats``` pose as quaternion (w, x, y, z)
+- By default, the recorded data file is saved under ```data/recordings``` with a timestamp
+
+### Plotting
+running src/imu_python/data_handler/data_plotter with the argument `--filepath` or `-f` followed by the recorded data file path will render a matplot plot with **acceleration**, **gyroscope**, **magnetic** and **quaternion** plots in relation to time.
+> note: In Pycharm, the plots would show up when the file is run in terminal; in VSCode, the file would need to be run in an interactive window with Jupyter instead of the terminal.
