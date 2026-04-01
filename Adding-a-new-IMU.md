@@ -1,6 +1,8 @@
 
 ## Steps to add a new IMU model to the module for downstream projects:
 ### step 1
+Add the Adafruit IMU driver to your project's dependencies.
+### step 2
 In your project, create a new `imu_module.py`. Define a new IMUConfig with the following fields:
 > `devices`: a dict of `IMUDeviceID` to `SensorConfig`. `IMUDeviceID` is an enum that defines the device ID on the IMU, with `IMU0` and `IMU1` being the two defined entries. `SensorConfig` contains information of the sensor device within the IMU:
 
@@ -95,7 +97,7 @@ LSM6DSOX_LIS3MDL = IMUConfig(
 ```
 > Note: range setting on BNO055 does not work for ranges other than the default 2000dps as of April 2026 due to a bug in the Adafruit code.
 
-### Step 2
+### Step 3
 Add the IMUConfig to your project's `pyproject.toml`:
 ```
 [project.entry-points."imu_module.devices"]
@@ -103,5 +105,5 @@ NEW_IMU = "your_project.imu_configs:NEW_IMU"
 ```
 where `NEW_IMU` should be the IMU model name, also the IMUConfig name added in step 1. `your_project` is the name of your project.
 
-### Step 3
+### Step 4
 If you're using UV, then no additional step is required. Other tools like poetry, pip or conda might require a manual reinstall of the module (not tested).
