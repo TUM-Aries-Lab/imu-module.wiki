@@ -1,6 +1,7 @@
 
 ## Steps to add a new IMU model to the module for downstream projects:
-In your project, create a new imu_module.py. Define a new IMUConfig with the following fields:
+### step 1
+In your project, create a new `imu_module.py`. Define a new IMUConfig with the following fields:
 > `devices`: a dict of `IMUDeviceID` to `SensorConfig`. `IMUDeviceID` is an enum that defines the device ID on the IMU, with `IMU0` and `IMU1` being the two defined entries. `SensorConfig` contains information of the sensor device within the IMU:
 
 >>  `name`: name of the sensor
@@ -92,5 +93,15 @@ LSM6DSOX_LIS3MDL = IMUConfig(
     filter_config=FilterConfig(freq_hz=104.0, gain=0.000573),
 )
 ```
-> Note: setting ranges on BNO055 does not work. Upon further inspection of the Adafruit driver code, I noticed that the gyro reading is using a fixed scale of 0.001090830782496456, which is equal to pi / 16 / 180. This means that the code assumes a constant LSB/dps of 16 , which is wrong for ranges that are not the default 2000 dps. As a result, the readings we observe is 'scaled up' with a factor of around 4 when the range is set to 500 dps.
-Intuitively, the problem could be mitigated by applying a division by a constant scale. But because this problem is only observed with the BNO055, the fix would be very ugly. I think for now, it's best to leave it at 2000 dps.
+> Note: range setting on BNO055 does not work for ranges other than the default 2000dps as of April 2026 due to a bug in the Adafruit code.
+
+### Step 2
+Add the IMUConfig to your project's `pyproject.toml`:
+```
+[project.entry-points."imu_module.devices"]
+NEW_IMU = "your_project.imu_configs:NEW_IMU"
+```
+where `NEW_IMU` should be the IMU model name, also the IMUConfig name added in step 1. `your_project` is the name of your project.
+
+### Step 3
+If you're using UV, then no additional step is required. Other tools like poetry, pip or conda might require a manual reinstall of the module (not tested).
